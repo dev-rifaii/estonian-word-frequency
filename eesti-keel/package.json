@@ -1,0 +1,17 @@
+{
+  "name": "eesti-keel",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Estonian language tools and Ekilex API client",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "tsx main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

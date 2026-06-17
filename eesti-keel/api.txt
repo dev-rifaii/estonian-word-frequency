@@ -1,0 +1,444 @@
+[
+  { requestMethod: 'GET', uriPatterns: [ '/api/endpoints' ] },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/word/search/{word}', '/api/word/search/{word}/{datasets}' ],
+    pathVariables: [ 'word::java.lang.String', 'datasets::java.lang.String' ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [
+      '/api/word/details/{wordId}/{datasets}',
+      '/api/word/details/{wordId}'
+    ],
+    pathVariables: [ 'wordId::java.lang.Long', 'datasets::java.lang.String' ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [
+      '/api/meaning/search/{word}',
+      '/api/meaning/search/{word}/{datasets}'
+    ],
+    pathVariables: [ 'word::java.lang.String', 'datasets::java.lang.String' ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [
+      '/api/meaning/details/{meaningId}',
+      '/api/meaning/details/{meaningId}/{datasets}'
+    ],
+    pathVariables: [ 'meaningId::java.lang.Long', 'datasets::java.lang.String' ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [
+      '/api/public_word/{datasetCode}',
+      '/api/public_word/{datasetCode}/{tagName}'
+    ],
+    pathVariables: [ 'datasetCode::java.lang.String', 'tagName::java.lang.String' ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/word/ids/{wordValue}/{datasetCode}/{lang}' ],
+    pathVariables: [
+      'wordValue::java.lang.String',
+      'datasetCode::java.lang.String',
+      'lang::java.lang.String'
+    ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/classifiers/{classifierName}' ],
+    pathVariables: [ 'classifierName::java.lang.String' ]
+  },
+  { requestMethod: 'GET', uriPatterns: [ '/api/domainorigins' ] },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/domains/{origin}' ],
+    pathVariables: [ 'origin::java.lang.String' ]
+  },
+  { requestMethod: 'GET', uriPatterns: [ '/api/datasets' ] },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/source/search/{searchFilter}' ],
+    pathVariables: [ 'searchFilter::java.lang.String' ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/source/details/{sourceId}' ],
+    pathVariables: [ 'sourceId::java.lang.Long' ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/source/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.Source'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/source/update' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.Source'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/source/delete' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String', 'sourceId::java.lang.Long' ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/source/join' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'sourceId1::java.lang.Long',
+      'sourceId2::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/definition_source_link/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.DefinitionSourceLink'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/definition_source_link/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'sourceLinkId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/definition_note_source_link/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.DefinitionNoteSourceLink'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/definition_note_source_link/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'sourceLinkId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/lexeme_source_link/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.LexemeSourceLink'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/lexeme_source_link/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'sourceLinkId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/lexeme_note_source_link/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.LexemeNoteSourceLink'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/lexeme_note_source_link/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'sourceLinkId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/usage_source_link/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.UsageSourceLink'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/usage_source_link/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'sourceLinkId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/meaning_image_source_link/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.MeaningImageSourceLink'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/meaning_image_source_link/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'sourceLinkId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/meaning_note_source_link/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.MeaningNoteSourceLink'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/meaning_note_source_link/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'sourceLinkId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/freeform_source_link/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.FreeformSourceLink'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/freeform_source_link/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'sourceLinkId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/paradigm/details/{wordId}' ],
+    pathVariables: [ 'wordId::java.lang.Long' ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/form/search/{formValue}' ],
+    pathVariables: [ 'formValue::java.lang.String' ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/paradigm/save' ],
+    requestBody: 'eki.ekilex.data.api.ParadigmWrapper'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/paradigm/delete' ],
+    requestParameters: [ 'wordId::java.lang.Long' ]
+  },
+  { requestMethod: 'GET', uriPatterns: [ '/api/freq_corp/search' ] },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/freq_corp/create' ],
+    requestBody: 'eki.ekilex.data.api.FreqCorp'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/freq_corp/update' ],
+    requestBody: 'eki.ekilex.data.api.FreqCorpId'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/form_freq/create' ],
+    requestBody: 'java.util.List<eki.ekilex.data.api.FormFreq>'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/morph_freq/create' ],
+    requestBody: 'java.util.List<eki.ekilex.data.api.MorphFreq>'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/word_freq/create' ],
+    requestBody: 'java.util.List<eki.ekilex.data.api.WordFreq>'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/word_type/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.WordClassifier'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/word_type/delete' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.WordClassifier'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/word_relation/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.WordRelation'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/word_relation/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'relationId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/word_forum/create' ],
+    requestBody: 'eki.ekilex.data.WordForum'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/word_forum/update' ],
+    requestBody: 'eki.ekilex.data.WordForum'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/word_forum/delete' ],
+    requestParameters: [ 'wordForumId::java.lang.Long' ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/syn_candidate/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.SynCandidacy'
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/freeform/details/{freeformId}' ],
+    pathVariables: [ 'freeformId::java.lang.Long' ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/word_freeform/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.WordFreeform'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/lexeme_freeform/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.LexemeFreeform'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/meaning_freeform/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.MeaningFreeform'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/freeform/update' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.Freeform'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/freeform/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'freeformId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/meaning_forum/create' ],
+    requestBody: 'eki.ekilex.data.MeaningForum'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/meaning_forum/update' ],
+    requestBody: 'eki.ekilex.data.MeaningForum'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/meaning_forum/delete' ],
+    requestParameters: [ 'meaningForumId::java.lang.Long' ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/meaning_relation/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.MeaningRelation'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/meaning_relation/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'relationId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/meaning_tag/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.MeaningTag'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/meaning_tag/delete' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.MeaningTag'
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/term-meaning/details/{meaningId}/{datasetCode}' ],
+    pathVariables: [ 'meaningId::java.lang.Long', 'datasetCode::java.lang.String' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/term-meaning/save' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'isManualEventOnUpdateEnabled::boolean'
+    ],
+    requestBody: 'eki.ekilex.data.api.TermMeaning'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/term-meaning/delete' ],
+    requestParameters: [
+      'crudRoleDataset::java.lang.String',
+      'meaningId::java.lang.Long'
+    ]
+  },
+  {
+    requestMethod: 'GET',
+    uriPatterns: [ '/api/lex-word/details/{wordId}/{datasetCode}' ],
+    pathVariables: [ 'wordId::java.lang.Long', 'datasetCode::java.lang.String' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ]
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/lex-word/save' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.LexWord'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/lexeme_pos/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.LexemeClassifier'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/lexeme_pos/delete' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.LexemeClassifier'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/lexeme_tag/create' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.LexemeTag'
+  },
+  {
+    requestMethod: 'POST',
+    uriPatterns: [ '/api/lexeme_tag/delete' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String' ],
+    requestBody: 'eki.ekilex.data.api.LexemeTag'
+  },
+  {
+    requestMethod: 'DELETE',
+    uriPatterns: [ '/api/lexeme/delete' ],
+    requestParameters: [ 'crudRoleDataset::java.lang.String', 'lexemeId::java.lang.Long' ]
+  }
+]
